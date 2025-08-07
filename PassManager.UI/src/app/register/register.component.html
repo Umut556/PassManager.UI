@@ -1,0 +1,27 @@
+<div class="register-container">
+  <h2>Kaydol</h2>
+  <form [formGroup]="registerForm" (ngSubmit)="register()">
+    <div>
+      <label for="username">Kullanıcı Adı:</label>
+      <input id="username" type="text" formControlName="username">
+    </div>
+    <div>
+      <label for="email">E-posta:</label>
+      <input id="email" type="email" formControlName="email">
+    </div>
+    <div>
+      <label for="password">Şifre:</label>
+      <input id="password" type="password" formControlName="password" (input)="checkPasswordStrength()">
+      <div class="password-strength-indicator">
+        <div *ngIf="passwordStrength" class="strength-bar" [ngClass]="passwordStrength.toLowerCase()"></div>
+        <span *ngIf="passwordStrength" [ngClass]="passwordStrength.toLowerCase()">
+          Güç: {{ passwordStrength }}
+        </span>
+      </div>
+    </div>
+    <button type="submit" [disabled]="!registerForm.valid">Kaydol</button>
+  </form>
+  <p>
+    Zaten hesabın var mı? <a [routerLink]="['/login']">Giriş Yap</a>
+  </p>
+</div>

@@ -1,0 +1,86 @@
+<div class="user-profile-container">
+  <h2>Profilim</h2>
+
+  <div class="current-email-section">
+    <h4>Mevcut E-posta Adresi:</h4>
+    <p>{{ currentUserEmail }}</p>
+  </div>
+
+  <hr>
+
+  <div class="update-email-section">
+    <h3>E-posta Adresini Güncelle</h3>
+    <div *ngIf="updateEmailMessage" class="alert mt-3" [ngClass]="{'alert-success': !isUpdateEmailError, 'alert-danger': isUpdateEmailError}">
+      {{ updateEmailMessage }}
+    </div>
+    <form [formGroup]="updateEmailForm" (ngSubmit)="onUpdateEmail()">
+      <div class="form-group">
+        <label for="newEmail">Yeni E-posta Adresi</label>
+        <input id="newEmail" type="email" formControlName="newEmail" class="form-control" />
+        <div *ngIf="updateEmailForm.get('newEmail')?.invalid && (updateEmailForm.get('newEmail')?.dirty || updateEmailForm.get('newEmail')?.touched)" class="text-danger">
+          <div *ngIf="updateEmailForm.get('newEmail')?.errors?.['required']">E-posta adresi zorunludur.</div>
+          <div *ngIf="updateEmailForm.get('newEmail')?.errors?.['email']">Geçerli bir e-posta girin.</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="passwordForEmail">Güncel Şifreniz</label>
+        <input id="passwordForEmail" type="password" formControlName="passwordForEmail" class="form-control" />
+        <div *ngIf="updateEmailForm.get('passwordForEmail')?.invalid && (updateEmailForm.get('passwordForEmail')?.dirty || updateEmailForm.get('passwordForEmail')?.touched)" class="text-danger">
+          Şifre zorunludur.
+        </div>
+      </div>
+      <button type="submit" [disabled]="updateEmailForm.invalid" class="btn btn-primary mt-2">Kaydet</button>
+    </form>
+  </div>
+
+  <hr>
+
+  <div class="change-password-section">
+    <h3>Şifreyi Değiştir</h3>
+    <div *ngIf="changePasswordMessage" class="alert mt-3" [ngClass]="{'alert-success': !isChangePasswordError, 'alert-danger': isChangePasswordError}">
+      {{ changePasswordMessage }}
+    </div>
+    <form [formGroup]="changePasswordForm" (ngSubmit)="onChangePassword()">
+      <div class="form-group">
+        <label for="oldPassword">Mevcut Şifre</label>
+        <input id="oldPassword" type="password" formControlName="oldPassword" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label for="newPassword">Yeni Şifre</label>
+        <input id="newPassword" type="password" formControlName="newPassword" class="form-control" (input)="checkNewPasswordStrength()" />
+        <div class="password-strength-indicator mt-1">
+          <div *ngIf="passwordStrength" class="strength-bar" [ngClass]="passwordStrength.toLowerCase()"></div>
+          <span *ngIf="passwordStrength" [ngClass]="passwordStrength.toLowerCase()">
+            Güç: {{ passwordStrength }}
+          </span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="newPasswordConfirm">Yeni Şifre (Tekrar)</label>
+        <input id="newPasswordConfirm" type="password" formControlName="newPasswordConfirm" class="form-control" />
+      </div>
+      <button type="submit" [disabled]="changePasswordForm.invalid" class="btn btn-primary mt-2">Kaydet</button>
+    </form>
+  </div>
+
+  <hr>
+
+  <div class="delete-account-section">
+    <h3>Hesabı Sil</h3>
+    <div *ngIf="deleteAccountMessage" class="alert mt-3" [ngClass]="{'alert-success': !isDeleteAccountError, 'alert-danger': isDeleteAccountError}">
+      {{ deleteAccountMessage }}
+    </div>
+    <button class="btn btn-danger mt-2" (click)="onDeleteAccountClick()">Hesabımı Kalıcı Olarak Sil</button>
+  </div>
+</div>
+
+<div class="modal" [ngClass]="{'show': showDeleteConfirmDialog}">
+  <div class="modal-content">
+    <h4>Hesap Silme Onayı</h4>
+    <p>Hesabınızı kalıcı olarak silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</p>
+    <div class="modal-buttons">
+      <button class="btn btn-secondary" (click)="cancelDelete()">İptal</button>
+      <button class="btn btn-danger" (click)="confirmDeleteAccount()">Sil</button>
+    </div>
+  </div>
+</div>

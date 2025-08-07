@@ -1,0 +1,46 @@
+<div class="groups-container">
+  <div class="header-with-search">
+    <h2>Gruplarım</h2>
+    <div class="search-box">
+      <input type="text" placeholder="Grup ara..." [(ngModel)]="searchQuery" (input)="filterGroups()">
+    </div>
+  </div>
+
+  <div class="add-group-form">
+    <input [(ngModel)]="newGroupName" type="text" placeholder="Yeni grup adı">
+    <button (click)="addGroup()" class="btn-add-group">
+      <fa-icon [icon]="faPlus"></fa-icon> Ekle
+    </button>
+  </div>
+
+  <ul class="group-list">
+    <li *ngFor="let group of groups" class="group-item">
+      <ng-container *ngIf="editingGroupId !== group.id; else editForm">
+        <span>{{ group.groupName }}</span>
+        <div class="actions">
+          <a [routerLink]="['/passwords', group.id]">
+            <fa-icon [icon]="faLock"></fa-icon> Şifreler
+          </a>
+          <button (click)="startEdit(group)">
+            <fa-icon [icon]="faEdit"></fa-icon> Düzenle
+          </button>
+          <button (click)="deleteGroup(group.id)" class="btn-delete">
+            <fa-icon [icon]="faTrashAlt"></fa-icon> Sil
+          </button>
+        </div>
+      </ng-container>
+      
+      <ng-template #editForm>
+        <input [(ngModel)]="editingGroupName" type="text">
+        <div class="actions">
+          <button (click)="updateGroup(group)" class="save-button">
+            <fa-icon [icon]="faSave" class="icon-left-margin"></fa-icon> Kaydet
+          </button>
+          <button (click)="cancelEdit()" class="cancel-button">
+            <fa-icon [icon]="faTimes"></fa-icon> İptal
+          </button>
+        </div>
+      </ng-template>
+    </li>
+  </ul>
+</div>

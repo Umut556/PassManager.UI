@@ -1,0 +1,22 @@
+<div class="login-container">
+  <h2>Giriş Yap</h2>
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+  
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+    <div>
+      <label for="username">Kullanıcı Adı:</label>
+      <input id="username" type="text" formControlName="username">
+    </div>
+    <div>
+      <label for="password">Şifre:</label>
+      <input id="password" type="password" formControlName="password">
+    </div>
+    <button type="submit" [disabled]="!loginForm.valid">Giriş Yap</button>
+  </form>
+  
+  <p>
+    Hesabın yok mu? <a routerLink="/register">Kaydol</a>
+  </p>
+</div>

@@ -1,0 +1,327 @@
+:root {
+    --bg-color: #f8f9fa;
+    --text-color: #343a40;
+    --secondary-text-color: #495057;
+    --container-bg-color: #ffffff;
+    --border-color: #ced4da;
+    --box-shadow-color: rgba(0, 0, 0, 0.1);
+    --input-bg-color: #ffffff;
+    --input-text-color: #495057;
+    --hr-color: #dee2e6;
+    --placeholder-color: #6c757d;
+}
+
+body.dark-theme {
+    --bg-color: #212529;
+    --text-color: #e9ecef;
+    --secondary-text-color: #adb5bd;
+    --container-bg-color: #2c3034;
+    --border-color: #495057;
+    --box-shadow-color: rgba(0, 0, 0, 0.3);
+    --input-bg-color: #343a40;
+    --input-text-color: #e9ecef;
+    --hr-color: #495057;
+    --placeholder-color: #adb5bd;
+}
+
+.user-profile-container {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background-color: var(--container-bg-color);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px var(--box-shadow-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+h2 {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--hr-color);
+    padding-bottom: 1rem;
+    font-size: 1.75rem;
+}
+
+h3 {
+    margin-top: 1.25rem;
+    color: var(--secondary-text-color);
+    font-size: 1.25rem;
+}
+
+h4 {
+    color: var(--secondary-text-color);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+hr {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-top: 1px solid var(--hr-color);
+}
+
+.current-email-section p {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #007bff;
+}
+
+body.dark-theme .current-email-section p {
+    color: #66b2ff;
+}
+
+.form-group {
+    margin-bottom: 0.75rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: var(--secondary-text-color);
+    font-size: 0.9rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--input-text-color);
+    background-color: var(--input-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.25rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, background-color 0.3s, color 0.3s;
+}
+
+.form-control:focus {
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.1rem rgba(0, 123, 255, 0.25);
+}
+
+.btn {
+    display: inline-block;
+    font-weight: 400;
+    color: white;
+    text-align: center;
+    vertical-align: middle;
+    user-select: none;
+    border: 1px solid transparent;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    border-radius: 0.25rem;
+    transition: all 0.15s ease-in-out;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #c82333;
+}
+
+.btn[disabled] {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.text-danger {
+    color: #dc3545;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.alert {
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+.alert-danger {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+body.dark-theme .alert-success {
+    color: #d4edda;
+    background-color: #214329;
+    border-color: #4a6c56;
+}
+
+body.dark-theme .alert-danger {
+    color: #f8d7da;
+    background-color: #58161a;
+    border-color: #7d4444;
+}
+
+.password-strength-indicator {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-color);
+}
+
+.strength-bar {
+  height: 5px;
+  width: 150px;
+  background-color: var(--border-color);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.strength-bar.weak {
+  width: 50px;
+  background-color: #dc3545;
+}
+
+.strength-bar.medium {
+  width: 100px;
+  background-color: #ffc107;
+}
+
+.strength-bar.strong {
+  width: 150px;
+  background-color: #28a745;
+}
+
+.password-strength-indicator span {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.password-strength-indicator span.weak {
+  color: #dc3545;
+}
+
+.password-strength-indicator span.medium {
+  color: #ffc107;
+}
+
+.password-strength-indicator span.strong {
+  color: #28a745;
+}
+
+body.dark-theme .password-strength-indicator span.weak {
+    color: #ff8b99;
+}
+body.dark-theme .password-strength-indicator span.medium {
+    color: #ffe08a;
+}
+body.dark-theme .password-strength-indicator span.strong {
+    color: #85e09b;
+}
+
+body.dark-theme .strength-bar.weak {
+    background-color: #ff8b99;
+}
+
+body.dark-theme .strength-bar.medium {
+    background-color: #ffe08a;
+}
+
+body.dark-theme .strength-bar.strong {
+    background-color: #85e09b;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.modal.show {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background-color: var(--container-bg-color);
+    margin: auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px var(--box-shadow-color);
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    text-align: center;
+}
+
+.modal-content h4 {
+    margin-top: 0;
+    font-size: 1.25rem;
+    color: var(--text-color);
+}
+
+.modal-content p {
+    font-size: 1rem;
+    color: var(--secondary-text-color);
+    margin-bottom: 1.5rem;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+  border-color: #545b62;
+}
+
+body.dark-theme .btn-secondary {
+  background-color: #495057;
+  border-color: #495057;
+}
+
+body.dark-theme .btn-secondary:hover {
+  background-color: #5a6268;
+  border-color: #545b62;
+}

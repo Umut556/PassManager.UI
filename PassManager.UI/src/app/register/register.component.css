@@ -1,0 +1,97 @@
+.register-container {
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 20px;
+  background-color: var(--container-bg-color);
+  box-shadow: 0 0 10px var(--box-shadow-color);
+  border-radius: 8px;
+  color: var(--text-color);
+}
+
+.register-container h2 {
+  text-align: center;
+  color: var(--text-color);
+}
+
+.register-container form div {
+  margin-bottom: 15px;
+}
+
+.register-container form label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-color);
+}
+
+.register-container form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--input-bg-color);
+  color: var(--text-color);
+}
+
+.register-container p {
+  text-align: center;
+  margin-top: 20px;
+  color: var(--text-color);
+}
+
+.register-container p a {
+  color: #007bff; 
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+.register-container p a:hover {
+  text-decoration: none;
+}
+
+.password-strength-indicator {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-color);
+}
+
+.strength-bar {
+  height: 5px;
+  width: 150px;
+  background-color: var(--border-color);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.strength-bar.weak {
+  width: 50px;
+  background-color: #dc3545;
+}
+
+.strength-bar.medium {
+  width: 100px;
+  background-color: #ffc107;
+}
+
+.strength-bar.strong {
+  width: 150px;
+  background-color: #28a745;
+}
+
+.password-strength-indicator span {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.password-strength-indicator span.weak {
+  color: #dc3545;
+}
+
+.password-strength-indicator span.medium {
+  color: #ffc107;
+}
+
+.password-strength-indicator span.strong {
+  color: #28a745;
+}
